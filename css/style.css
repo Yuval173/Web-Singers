@@ -1,76 +1,143 @@
+/* ===== Colors ===== */
+:root {
+  --bg: #120d24;
+  --card: #1d1638;
+  --card-border: #2f2656;
+  --text: #f3effc;
+  --muted: #a99fc9;
+  --gold: #f5c451;
+  --pink: #ff5c9d;
+  --purple: #7b5cff;
+  --female: #ff5c9d;
+  --male: #4fb3ff;
+}
+
 * {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
-  background-color: #f4f1fa;
-  color: #2b2b2b;
+  font-family: "Heebo", Arial, sans-serif;
+  color: var(--text);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(123, 92, 255, 0.35), transparent 40%),
+    radial-gradient(circle at 85% 10%, rgba(255, 92, 157, 0.25), transparent 40%);
+  background-attachment: fixed;
+  min-height: 100vh;
 }
 
-header {
-  background-color: #4b2c82;
-  color: white;
+/* ===== Header ===== */
+.hero {
   text-align: center;
-  padding: 24px 16px;
+  padding: 56px 16px 24px;
 }
 
-header h1 {
+.eyebrow {
   margin: 0;
-  font-size: 2rem;
+  color: var(--gold);
+  letter-spacing: 4px;
+  font-size: 0.9rem;
+  font-weight: 600;
 }
 
-/* Filter buttons */
+.hero h1 {
+  margin: 8px 0;
+  font-size: 3.2rem;
+  font-weight: 800;
+  background: linear-gradient(90deg, var(--gold), var(--pink), var(--purple));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.1rem;
+  font-weight: 300;
+}
+
+/* ===== Filter buttons ===== */
 .filters {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 10px;
-  padding: 20px 16px 8px;
+  max-width: 900px;
+  margin: 16px auto 0;
+  padding: 0 16px;
 }
 
 .filters button {
-  padding: 10px 18px;
-  border: 2px solid #4b2c82;
-  border-radius: 20px;
-  background-color: white;
-  color: #4b2c82;
-  font-size: 1rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background-color: rgba(255, 255, 255, 0.05);
+  color: var(--text);
   cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s, border-color 0.2s;
 }
 
 .filters button:hover {
-  background-color: #e6ddf5;
+  border-color: var(--gold);
+  transform: translateY(-2px);
 }
 
 .filters button.active {
-  background-color: #4b2c82;
-  color: white;
+  background: linear-gradient(90deg, var(--pink), var(--purple));
+  border-color: transparent;
+  box-shadow: 0 6px 20px rgba(255, 92, 157, 0.35);
 }
 
 .count {
   text-align: center;
-  color: #666;
-  margin: 8px 0 0;
+  color: var(--muted);
+  margin: 20px 0 0;
 }
 
-/* Cards */
+/* ===== Cards ===== */
 .cards {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-  max-width: 1200px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 28px;
+  max-width: 1240px;
   margin: 0 auto;
-  padding: 20px 16px 40px;
+  padding: 28px 16px 56px;
 }
 
 .cards article {
-  background-color: white;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  padding: 16px;
+  position: relative;
+  background-color: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  overflow: hidden;
   text-align: center;
+  padding-bottom: 20px;
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+  animation: fadeIn 0.4s ease both;
+}
+
+.cards article:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+/* Colored banner at the top of the card */
+.cards article::before {
+  content: "";
+  display: block;
+  height: 110px;
+  background: linear-gradient(135deg, var(--purple), var(--pink));
+}
+
+.cards article.male::before {
+  background: linear-gradient(135deg, var(--purple), var(--male));
 }
 
 .cards article img {
@@ -78,46 +145,115 @@ header h1 {
   height: 200px;
   object-fit: cover;
   border-radius: 50%;
+  border: 5px solid var(--card);
+  margin-top: -100px;
+  background-color: var(--card-border);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
 }
 
 .cards article h2 {
-  color: #4b2c82;
-  margin: 12px 0 4px;
+  margin: 12px 16px 8px;
+  font-size: 1.5rem;
+  font-weight: 800;
 }
 
-.cards article .age {
-  color: #888;
-  margin: 0 0 8px;
+/* Gender and age badges */
+.badges {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.badge {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.08);
+  color: var(--muted);
+}
+
+.badge.female {
+  background-color: rgba(255, 92, 157, 0.15);
+  color: var(--female);
+}
+
+.badge.male {
+  background-color: rgba(79, 179, 255, 0.15);
+  color: var(--male);
+}
+
+.badge.age {
+  color: var(--gold);
+  background-color: rgba(245, 196, 81, 0.12);
 }
 
 .cards article .bio {
+  margin: 0 20px;
   text-align: right;
-  font-size: 0.9rem;
-  line-height: 1.5;
-  max-height: 180px;
-  overflow-y: auto;
+  font-size: 0.92rem;
+  font-weight: 300;
+  line-height: 1.65;
+  color: #d9d2ef;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
+.cards article .bio.open {
+  -webkit-line-clamp: unset;
+  display: block;
+}
+
+.more-btn {
+  margin-top: 12px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--gold);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.more-btn:hover {
+  text-decoration: underline;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== Footer ===== */
 footer {
   text-align: center;
-  padding: 16px;
-  color: #666;
-  border-top: 1px solid #ddd;
+  padding: 24px 16px;
+  color: var(--muted);
+  border-top: 1px solid var(--card-border);
+  font-size: 0.9rem;
 }
 
-/* Responsive */
-@media (max-width: 1000px) {
-  .cards {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
+/* ===== Responsive ===== */
 @media (max-width: 600px) {
-  .cards {
-    grid-template-columns: 1fr;
+  .hero {
+    padding-top: 36px;
   }
 
-  header h1 {
-    font-size: 1.5rem;
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+
+  .filters button {
+    font-size: 0.85rem;
+    padding: 8px 14px;
   }
 }

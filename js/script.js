@@ -4,9 +4,13 @@ const currentYear = new Date().getFullYear();
 // Calculate the age from the year of birth
 const getAge = (singer) => currentYear - singer.year;
 
+// Clean the description - remove Wikipedia notes like [1] and extra signs at the start
+const cleanText = (text) => text.replace(/\[\d+\]/g, "").replace(/^[\s.,]+/, "").trim();
+
 // Function 1 - create one card for a singer and add it to the section
 const createCard = (singer, container) => {
   const article = document.createElement("article");
+  article.classList.add(singer.gentar);
 
   const img = document.createElement("img");
   img.src = singer.pic;
@@ -17,18 +21,44 @@ const createCard = (singer, container) => {
   const title = document.createElement("h2");
   title.textContent = singer.name.trim();
 
-  const age = document.createElement("p");
-  age.classList.add("age");
-  age.textContent = `גיל ${getAge(singer)} · נולד/ה ב-${singer.year}`;
+  // Badges - gender and age
+  const badges = document.createElement("div");
+  badges.classList.add("badges");
+
+  const gender = document.createElement("span");
+  gender.classList.add("badge", singer.gentar);
+  gender.textContent = singer.gentar === "female" ? "זמרת" : "זמר";
+
+  const age = document.createElement("span");
+  age.classList.add("badge", "age");
+  age.textContent = `גיל ${getAge(singer)}`;
+
+  const born = document.createElement("span");
+  born.classList.add("badge");
+  born.textContent = `נולד/ה ב-${singer.year}`;
+
+  badges.appendChild(gender);
+  badges.appendChild(age);
+  badges.appendChild(born);
 
   const bio = document.createElement("p");
   bio.classList.add("bio");
-  bio.textContent = singer.descripsion;
+  bio.textContent = cleanText(singer.descripsion);
+
+  // Button to open and close the full description
+  const moreBtn = document.createElement("button");
+  moreBtn.classList.add("more-btn");
+  moreBtn.textContent = "קרא עוד";
+  moreBtn.addEventListener("click", () => {
+    bio.classList.toggle("open");
+    moreBtn.textContent = bio.classList.contains("open") ? "סגור" : "קרא עוד";
+  });
 
   article.appendChild(img);
   article.appendChild(title);
-  article.appendChild(age);
+  article.appendChild(badges);
   article.appendChild(bio);
+  article.appendChild(moreBtn);
 
   container.appendChild(article);
 };
