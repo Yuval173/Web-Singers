@@ -63,6 +63,23 @@ const createCard = (singer, container) => {
   container.appendChild(article);
 };
 
+// Show the "read more" button only on cards where the description is cut
+const updateMoreButtons = () => {
+  const articles = document.querySelectorAll("#singers article");
+  articles.forEach((article) => {
+    const bio = article.querySelector(".bio");
+    const moreBtn = article.querySelector(".more-btn");
+    if (bio.classList.contains("open")) {
+      return;
+    }
+    if (bio.scrollHeight > bio.clientHeight) {
+      moreBtn.style.display = "inline-block";
+    } else {
+      moreBtn.style.display = "none";
+    }
+  });
+};
+
 // Function 2 - show the cards of a list of singers
 const showCards = (list) => {
   // Get the element that holds the cards
@@ -75,6 +92,9 @@ const showCards = (list) => {
   list.forEach((singer) => {
     createCard(singer, container);
   });
+
+  // Show "read more" only where it is needed
+  updateMoreButtons();
 
   // Show how many singers are displayed
   const count = document.getElementById("count");
@@ -153,3 +173,7 @@ document.getElementById("youngMaleBtn").addEventListener("click", () => {
 
 // When the page loads - show all the singers
 showAll();
+
+// Check the buttons again after the font loads and when the window size changes
+document.fonts.ready.then(updateMoreButtons);
+window.addEventListener("resize", updateMoreButtons);
